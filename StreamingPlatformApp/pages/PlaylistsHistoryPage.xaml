@@ -1,0 +1,48 @@
+﻿<Page x:Class="StreamingPlatformApp.pages.PlaylistsHistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Плейлисты и история" Background="{DynamicResource BgBrush}">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushCustom}"
+                BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,8,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Плейлисты" FontSize="16" FontWeight="Bold"
+                           Foreground="{DynamicResource TextBrush}" Margin="0,0,0,10"/>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBox x:Name="TxtNewPlaylist" Width="200" Style="{StaticResource InputBoxStyle}" Margin="0,0,8,0"/>
+                    <Button Content="Создать плейлист" Style="{StaticResource NavButtonStyle}" Click="BtnAddPlaylist_Click"/>
+                </StackPanel>
+                <DataGrid x:Name="GridPlaylists" AutoGenerateColumns="False" IsReadOnly="True"
+                          Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding PlaylistName}" Width="*"/>
+                        <DataGridTextColumn Header="Владелец" Binding="{Binding Users.Login}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushCustom}"
+                BorderThickness="1" CornerRadius="6" Padding="12" Margin="8,0,0,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="История воспроизведений" FontSize="16" FontWeight="Bold"
+                           Foreground="{DynamicResource TextBrush}" Margin="0,0,0,10"/>
+                <DataGrid x:Name="GridHistory" AutoGenerateColumns="False" IsReadOnly="True"
+                          Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Контент" Binding="{Binding MediaContent.Title}" Width="*"/>
+                        <DataGridTextColumn Header="Пользователь" Binding="{Binding Users.Login}" Width="110"/>
+                        <DataGridTextColumn Header="Секунд" Binding="{Binding WatchedSeconds}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Page>

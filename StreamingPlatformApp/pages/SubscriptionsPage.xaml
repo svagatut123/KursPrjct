@@ -1,0 +1,35 @@
+﻿<Page x:Class="StreamingPlatformApp.pages.SubscriptionsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Управление подписками" Background="{DynamicResource BgBrush}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DataGrid Grid.Row="0" x:Name="GridSubscriptions" AutoGenerateColumns="False"
+                  IsReadOnly="True" Background="{DynamicResource SurfaceBrush}"
+                  Foreground="{DynamicResource TextBrush}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Логин" Binding="{Binding Users.Login}" Width="130"/>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding Users.FullName}" Width="*"/>
+                <DataGridTextColumn Header="Тариф" Binding="{Binding SubscriptionPlans.PlanName}" Width="150"/>
+                <DataGridTextColumn Header="Начало" Binding="{Binding StartDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+                <DataGridTextColumn Header="Окончание" Binding="{Binding EndDate, StringFormat=dd.MM.yyyy}" Width="120"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="130"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <ComboBox x:Name="CmbNewStatus" Width="160" Margin="0,0,8,0">
+                <ComboBoxItem Content="Активна" IsSelected="True"/>
+                <ComboBoxItem Content="Истекла"/>
+                <ComboBoxItem Content="Отменена"/>
+                <ComboBoxItem Content="Ожидает оплаты"/>
+            </ComboBox>
+            <Button Content="Обновить статус" Style="{StaticResource NavButtonStyle}" Click="BtnUpdateStatus_Click"/>
+            <Button Content="Удалить подписку" Style="{StaticResource NavButtonStyle}" Click="BtnDeleteSub_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

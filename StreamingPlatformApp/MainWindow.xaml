@@ -1,12 +1,57 @@
 ﻿<Window x:Class="StreamingPlatformApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:StreamingPlatformApp"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Стриминговая платформа — ПМ.11" Height="720" Width="1180"
+        MinHeight="600" MinWidth="960"
+        Background="{DynamicResource BgBrush}">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="72"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushCustom}" BorderThickness="0,0,0,1" Padding="14,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левый верхний угол: логотип /images/logo.png + ФИО и роль -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="/images/logo.png" Width="48" Height="48" Stretch="Uniform" Margin="0,0,12,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtUserFullName" Text="Гостевой режим" FontSize="15" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextBrush}"/>
+                        <TextBlock x:Name="TxtUserRole" Text="Роль: Гость" FontSize="12"
+                                   Foreground="{DynamicResource TextBrush}" Opacity="0.85"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Навигация -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button x:Name="BtnNavLogin" Content="Вход" Style="{StaticResource NavButtonStyle}" Click="BtnNavLogin_Click"/>
+                    <Button x:Name="BtnNavContent" Content="Контент" Style="{StaticResource NavButtonStyle}" Click="BtnNavContent_Click"/>
+                    <Button x:Name="BtnNavPlaylists" Content="Плейлисты и история" Style="{StaticResource NavButtonStyle}" Click="BtnNavPlaylists_Click"/>
+                    <Button x:Name="BtnNavSubscriptions" Content="Подписки" Style="{StaticResource NavButtonStyle}" Click="BtnNavSubscriptions_Click"/>
+                    <Button x:Name="BtnNavReports" Content="Отчёты" Style="{StaticResource NavButtonStyle}" Click="BtnNavReports_Click"/>
+                </StackPanel>
+
+                <!-- Правый верхний угол: кнопка "Сменить тему" -->
+                <Button Grid.Column="2" x:Name="BtnToggleTheme" Content="Сменить тему"
+                        Style="{StaticResource NavButtonStyle}" VerticalAlignment="Center"
+                        Click="BtnToggleTheme_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="{DynamicResource BgBrush}" Padding="14,4">
+            <TextBlock x:Name="TxtStatusInfo" Text="Выберите раздел или выполните вход в систему."
+                       FontSize="12" Foreground="{DynamicResource TextBrush}"/>
+        </Border>
+
+        <Frame Grid.Row="2" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

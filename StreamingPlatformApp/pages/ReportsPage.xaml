@@ -1,0 +1,22 @@
+﻿<Page x:Class="StreamingPlatformApp.pages.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Отчёты" Background="{DynamicResource BgBrush}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Сформировать отчёт по контенту" Style="{StaticResource NavButtonStyle}"
+                    Click="BtnGenerate_Click"/>
+            <Button Content="Экспорт в CSV (Excel)" Style="{StaticResource NavButtonStyle}"
+                    Click="BtnExportCsv_Click"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" x:Name="GridReport" AutoGenerateColumns="True"
+                  IsReadOnly="True" Background="{DynamicResource SurfaceBrush}"
+                  Foreground="{DynamicResource TextBrush}"/>
+    </Grid>
+</Page>

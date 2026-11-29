@@ -1,0 +1,10 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Светлая тема: белый фон, вишнёво-красный текст -->
+    <SolidColorBrush x:Key="BgBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFF5F7"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#8B0029"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#9F1239"/>
+    <SolidColorBrush x:Key="BorderBrushCustom" Color="#FDA4AF"/>
+    <SolidColorBrush x:Key="HighlightRowBrush" Color="#FFE4E6"/>
+</ResourceDictionary>

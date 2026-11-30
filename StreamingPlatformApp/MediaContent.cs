@@ -34,6 +34,7 @@ namespace StreamingPlatformApp
         public string ModerationStatus { get; set; }
         public int PlaysCount { get; set; }
         public byte[] CoverData { get; set; }
+        public string CoverUrl { get; set; }
     
         public virtual ContentTypes ContentTypes { get; set; }
         public virtual Genres Genres { get; set; }

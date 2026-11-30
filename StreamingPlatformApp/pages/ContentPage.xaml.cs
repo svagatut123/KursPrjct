@@ -237,13 +237,38 @@ namespace StreamingPlatformApp
         }
 
         /// <summary>
-        /// Загружает фото контента напрямую из бинарных данных БД (CoverData).
-        /// Если фото в БД не задано, подставляет логотип /images/logo.png.
+        /// Загружает фото контента по ссылке CoverUrl (при наличии интернета),
+        /// при её отсутствии — из CoverData в БД, а иначе — логотип /images/logo.png.
         /// </summary>
         public ImageSource CoverPreview
         {
             get
             {
+                if (!string.IsNullOrWhiteSpace(CoverUrl))
+                {
+                    try
+                    {
+                        if (Uri.TryCreate(CoverUrl.Trim(), UriKind.Absolute, out Uri uri) &&
+                            (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+                        {
+                            var bitmap = new BitmapImage();
+                            bitmap.BeginInit();
+                            bitmap.UriSource = uri;
+                            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                            bitmap.EndInit();
+                            if (bitmap.CanFreeze)
+                            {
+                                bitmap.Freeze();
+                            }
+                            return bitmap;
+                        }
+                    }
+                    catch
+                    {
+                        // Если ссылка не загрузилась — переходим к резервным вариантам
+                    }
+                }
+
                 if (CoverData != null && CoverData.Length > 0)
                 {
                     try
@@ -261,11 +286,13 @@ namespace StreamingPlatformApp
                     }
                     catch
                     {
-                        // При повреждённых байтах используем запасной логотип
+                        // Игнорируем ошибку декодирования байтов
                     }
                 }
 
-                return new BitmapImage(new Uri("pack://application:,,,/images/logo.png"));
+                var fallback = new BitmapImage(new Uri("pack://application:,,,/images/logo.png"));
+                fallback.Freeze();
+                return fallback;
             }
         }
     }

@@ -36,6 +36,7 @@
           <Property Name="ModerationStatus" Type="nvarchar" MaxLength="30" Nullable="false" />
           <Property Name="PlaysCount" Type="int" Nullable="false" />
           <Property Name="CoverData" Type="varbinary(max)" />
+          <Property Name="CoverUrl" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="Payments">
           <Key>
@@ -382,6 +383,7 @@
           <NavigationProperty Name="PlaybackHistory" Relationship="Self.FK_PlaybackHistory_Content" FromRole="MediaContent" ToRole="PlaybackHistory" />
           <NavigationProperty Name="PlaylistItems" Relationship="Self.FK_PlaylistItems_Content" FromRole="MediaContent" ToRole="PlaylistItems" />
           <Property Name="CoverData" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="CoverUrl" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Payments">
           <Key>
@@ -728,6 +730,7 @@
           <EntitySetMapping Name="MediaContent">
             <EntityTypeMapping TypeName="StreamingPlatformDBModel.MediaContent">
               <MappingFragment StoreEntitySet="MediaContent">
+                <ScalarProperty Name="CoverUrl" ColumnName="CoverUrl" />
                 <ScalarProperty Name="CoverData" ColumnName="CoverData" />
                 <ScalarProperty Name="ContentId" ColumnName="ContentId" />
                 <ScalarProperty Name="Title" ColumnName="Title" />

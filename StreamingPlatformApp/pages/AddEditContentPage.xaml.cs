@@ -1,6 +1,4 @@
-﻿using Microsoft.Win32;
-using System;
-using System.IO;
+﻿using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,7 +11,6 @@ namespace StreamingPlatformApp.pages
         private readonly MainWindow _mainWindow;
         private readonly MediaContent _currentItem;
         private readonly bool _isNew;
-        private byte[] _selectedImageBytes;
 
         public AddEditContentPage(MainWindow mainWindow, MediaContent item)
         {
@@ -37,10 +34,7 @@ namespace StreamingPlatformApp.pages
                 TxtDuration.Text = _currentItem.DurationSeconds.ToString();
                 CmbGenre.SelectedValue = _currentItem.GenreId;
                 CmbType.SelectedValue = _currentItem.ContentTypeId;
-                _selectedImageBytes = _currentItem.CoverData;
-                TxtCoverPath.Text = (_currentItem.CoverData != null && _currentItem.CoverData.Length > 0)
-                    ? "Фото сохранено в БД"
-                    : string.Empty;
+                TxtCoverUrl.Text = _currentItem.CoverUrl ?? string.Empty;
                 ImgPreview.Source = _currentItem.CoverPreview;
 
                 foreach (ComboBoxItem cbItem in CmbStatus.Items)
@@ -63,29 +57,36 @@ namespace StreamingPlatformApp.pages
             if (CmbType.Items.Count > 0) CmbType.SelectedIndex = 0;
         }
 
-        private void BtnBrowseImage_Click(object sender, RoutedEventArgs e)
+        private void BtnPreviewUrl_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new OpenFileDialog
+            string url = TxtCoverUrl.Text.Trim();
+            if (string.IsNullOrWhiteSpace(url))
             {
-                Title = "Выберите обложку контента",
-                Filter = "Изображения (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg"
-            };
+                ImgPreview.Source = new BitmapImage(new Uri("pack://application:,,,/images/logo.png"));
+                return;
+            }
 
-            if (dialog.ShowDialog() == true)
+            try
             {
-                _selectedImageBytes = File.ReadAllBytes(dialog.FileName);
-                TxtCoverPath.Text = Path.GetFileName(dialog.FileName);
-
-                using (var ms = new MemoryStream(_selectedImageBytes))
+                if (!Uri.TryCreate(url, UriKind.Absolute, out Uri uri) ||
+                    (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
                 {
-                    var bitmap = new BitmapImage();
-                    bitmap.BeginInit();
-                    bitmap.StreamSource = ms;
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.EndInit();
-                    bitmap.Freeze();
-                    ImgPreview.Source = bitmap;
+                    MessageBox.Show("Введите корректную ссылку, начинающуюся с http:// или https://.",
+                        "Проверка ссылки", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
                 }
+
+                var bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = uri;
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.EndInit();
+                ImgPreview.Source = bitmap;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Не удалось загрузить фото по ссылке: " + ex.Message,
+                    "Ошибка загрузки", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
@@ -93,6 +94,7 @@ namespace StreamingPlatformApp.pages
         {
             string title = TxtTitle.Text.Trim();
             string author = TxtAuthor.Text.Trim();
+            string coverUrl = TxtCoverUrl.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(title))
             {
@@ -122,10 +124,21 @@ namespace StreamingPlatformApp.pages
                 return;
             }
 
+            if (!string.IsNullOrEmpty(coverUrl) &&
+                (!Uri.TryCreate(coverUrl, UriKind.Absolute, out Uri validUri) ||
+                 (validUri.Scheme != Uri.UriSchemeHttp && validUri.Scheme != Uri.UriSchemeHttps)))
+            {
+                MessageBox.Show("Ссылка на фото должна начинаться с http:// или https://.",
+                    "Проверка ссылки", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             string status = (CmbStatus.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "На модерации";
 
             try
             {
+                string valueToSave = string.IsNullOrEmpty(coverUrl) ? null : coverUrl;
+
                 if (_isNew)
                 {
                     int creatorId = Core.CurrentUser?.UserId ?? 1;
@@ -139,7 +152,7 @@ namespace StreamingPlatformApp.pages
                         DurationSeconds = duration,
                         ReleaseDate = DateTime.Today,
                         AgeRating = 16,
-                        CoverData = _selectedImageBytes,
+                        CoverUrl = valueToSave,
                         ModerationStatus = status,
                         PlaysCount = 0
                     };
@@ -154,11 +167,11 @@ namespace StreamingPlatformApp.pages
                     _currentItem.GenreId = genreId;
                     _currentItem.ContentTypeId = typeId;
                     _currentItem.ModerationStatus = status;
-                    _currentItem.CoverData = _selectedImageBytes;
+                    _currentItem.CoverUrl = valueToSave;
                 }
 
                 Core.Context.SaveChanges();
-                _mainWindow.SetStatus("Контент и фото сохранены в базе данных.");
+                _mainWindow.SetStatus("Контент и ссылка на фото сохранены в базе данных.");
                 _mainWindow.MainFrame.Navigate(new ContentPage(_mainWindow));
             }
             catch (Exception ex)

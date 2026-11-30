@@ -58,14 +58,14 @@
                     <ComboBoxItem Content="В архиве"/>
                 </ComboBox>
 
-                <TextBlock Grid.Row="7" Grid.Column="0" Text="Фото (обложка)" VerticalAlignment="Top"
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="URL фото (обложки)" VerticalAlignment="Top"
                            Foreground="{DynamicResource TextBrush}" Margin="0,10"/>
                 <StackPanel Grid.Row="7" Grid.Column="1" Margin="0,6">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBox x:Name="TxtCoverPath" Width="260" Style="{StaticResource InputBoxStyle}"
-                                 IsReadOnly="True" Margin="0,0,8,0"/>
-                        <Button x:Name="BtnBrowseImage" Content="Выбрать фото"
-                                Style="{StaticResource NavButtonStyle}" Click="BtnBrowseImage_Click"/>
+                        <TextBox x:Name="TxtCoverUrl" Width="260" Style="{StaticResource InputBoxStyle}"
+                                 Margin="0,0,8,0"/>
+                        <Button x:Name="BtnPreviewUrl" Content="Проверить фото"
+                                Style="{StaticResource NavButtonStyle}" Click="BtnPreviewUrl_Click"/>
                     </StackPanel>
                     <Image x:Name="ImgPreview" Width="110" Height="110" Stretch="UniformToFill"
                            HorizontalAlignment="Left" Source="/images/logo.png"/>
